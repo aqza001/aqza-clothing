@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AQZA | Category</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <nav class="navbar scrolled" id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">AQZA</a>
+            <div class="nav-links">
+                <a href="shop.html">Shop</a>
+                <a href="about.html">About</a>
+            </div>
+            <div class="nav-actions">
+                <a href="#" class="icon-link" id="search-trigger">Search</a>
+                <a href="#" class="icon-link">Cart (0)</a>
+            </div>
+        </div>
+    </nav>
+
+    <main style="padding-top: 120px;">
+        <section class="featured-products">
+            <div class="section-header">
+                <h2 id="category-title" style="text-transform: capitalize;">Loading Category...</h2>
+            </div>
+            <div class="product-grid" id="category-grid">
+                <!-- Dynamically populated by JS -->
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand"><h2 class="logo">AQZA</h2></div>
+        </div>
+    </footer>
+    <script src="main.js"></script>
+    <script src="category.js"></script>
+</body>
+</html>

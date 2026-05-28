@@ -1,0 +1,12 @@
+{
+  "name": "aqza-clothing",
+  "version": "1.0.0",
+  "description": "AQZA Clothing Brand Website",
+  "main": "index.html",
+  "scripts": {
+    "start": "serve -s ."
+  },
+  "dependencies": {
+    "serve": "^14.2.1"
+  }
+}

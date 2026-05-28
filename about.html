@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AQZA | Our Story</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+    <style>
+        .story-hero {
+            height: 60vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-image: url('https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?q=80&w=1600&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+        .story-hero::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: rgba(0,0,0,0.6);
+        }
+        .story-hero h1 {
+            position: relative;
+            z-index: 1;
+            font-size: 4rem;
+        }
+        .story-content {
+            max-width: 800px;
+            margin: 6rem auto;
+            padding: 0 2rem;
+            font-size: 1.2rem;
+            color: var(--text-muted);
+        }
+        .story-content p {
+            margin-bottom: 2rem;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar scrolled" id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">AQZA</a>
+            <div class="nav-links">
+                <a href="shop.html">Shop</a>
+                <a href="about.html">About</a>
+            </div>
+            <div class="nav-actions">
+                <a href="#" class="icon-link" id="search-trigger">Search</a>
+                <a href="#" class="icon-link">Cart (0)</a>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <section class="story-hero">
+            <h1>Our Story</h1>
+        </section>
+        <section class="story-content">
+            <p>AQZA was founded in 2026 with a singular vision: to bridge the gap between high-end luxury fashion and everyday streetwear functionality.</p>
+            <p>We source the finest materials from around the globe, focusing on heavyweight cottons, durable synthetics, and sustainable alternatives. Every stitch, every seam, and every silhouette is meticulously crafted to ensure that our garments don't just look good, but endure the test of time.</p>
+            <p>Our philosophy is rooted in minimalism. We believe that true style isn't about shouting for attention, but about quiet confidence. That's why our designs favor clean lines, monochromatic palettes, and subtle details over loud logos.</p>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand"><h2 class="logo">AQZA</h2></div>
+        </div>
+    </footer>
+    <script src="main.js"></script>
+</body>
+</html>
