@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AQZA | Shopping Cart</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+    <style>
+        .cart-container { max-width: 1000px; margin: 120px auto 6rem; padding: 0 2rem; }
+        .cart-header { font-size: 2.5rem; margin-bottom: 3rem; border-bottom: 1px solid var(--border-color); padding-bottom: 1rem; }
+        .cart-item { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,0.05); padding: 1.5rem 0; }
+        .cart-item-info { display: flex; align-items: center; gap: 2rem; }
+        .cart-item-img { width: 100px; height: 120px; object-fit: cover; background: #111; }
+        .cart-item-name { font-size: 1.1rem; }
+        .cart-item-price { color: var(--text-muted); }
+        .remove-btn { background: none; border: none; color: #ff4444; cursor: pointer; font-family: inherit; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.05em; }
+        .cart-summary { margin-top: 3rem; text-align: right; }
+        .cart-total { font-size: 2rem; margin-bottom: 1.5rem; }
+        .checkout-btn { background: var(--text-color); color: var(--bg-color); padding: 1rem 3rem; font-size: 1rem; text-transform: uppercase; font-weight: 600; border: none; cursor: pointer; letter-spacing: 0.1em; transition: var(--transition); }
+        .checkout-btn:hover { background: var(--text-muted); }
+        .empty-cart { text-align: center; color: var(--text-muted); font-size: 1.2rem; margin-top: 4rem; }
+    </style>
+</head>
+<body>
+    <nav class="navbar scrolled" id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">AQZA</a>
+            <div class="nav-links">
+                <a href="shop.html">Shop</a>
+                <a href="about.html">About</a>
+            </div>
+            <div class="nav-actions">
+                <a href="#" class="icon-link" id="search-trigger">Search</a>
+                <a href="cart.html" class="icon-link">Cart (<span id="nav-cart-count">0</span>)</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="cart-container">
+        <h1 class="cart-header">Your Cart</h1>
+        <div id="cart-items-container">
+            <!-- Items populated by JS -->
+        </div>
+        <div class="cart-summary" id="cart-summary" style="display: none;">
+            <div class="cart-total">Total: $<span id="cart-total-price">0.00</span></div>
+            <button class="checkout-btn" onclick="alert('Proceeding to Checkout! (Demo)')">Checkout</button>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand"><h2 class="logo">AQZA</h2></div>
+        </div>
+    </footer>
+    <script src="main.js"></script>
+    <script>
+        function renderCart() {
+            const container = document.getElementById('cart-items-container');
+            const summary = document.getElementById('cart-summary');
+            const totalEl = document.getElementById('cart-total-price');
+            
+            const items = JSON.parse(localStorage.getItem('aqzaCartItems')) || [];
+            
+            if (items.length === 0) {
+                container.innerHTML = '<div class="empty-cart">Your cart is currently empty.<br><br><a href="shop.html" style="text-decoration: underline; color: white;">Continue Shopping</a></div>';
+                summary.style.display = 'none';
+                return;
+            }
+            
+            let html = '';
+            let total = 0;
+            
+            items.forEach((item, index) => {
+                const numericPrice = parseFloat(item.price.replace('$', ''));
+                total += numericPrice;
+                html += \`
+                    <div class="cart-item">
+                        <div class="cart-item-info">
+                            <img src="\${item.image}" class="cart-item-img" alt="Product">
+                            <div>
+                                <div class="cart-item-name">\${item.name}</div>
+                                <div class="cart-item-price">\${item.price}</div>
+                            </div>
+                        </div>
+                        <button class="remove-btn" onclick="removeFromCart(\${index})">Remove</button>
+                    </div>
+                \`;
+            });
+            
+            container.innerHTML = html;
+            totalEl.textContent = total.toFixed(2);
+            summary.style.display = 'block';
+        }
+
+        function removeFromCart(index) {
+            let items = JSON.parse(localStorage.getItem('aqzaCartItems')) || [];
+            items.splice(index, 1);
+            localStorage.setItem('aqzaCartItems', JSON.stringify(items));
+            renderCart();
+            updateCartUI(); // From main.js
+        }
+
+        document.addEventListener('DOMContentLoaded', renderCart);
+    </script>
+</body>
+</html>

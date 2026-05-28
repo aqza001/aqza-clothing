@@ -4,9 +4,12 @@
   "description": "AQZA Clothing Brand Website",
   "main": "index.html",
   "scripts": {
-    "start": "serve -s ."
+    "start": "node server.js"
   },
   "dependencies": {
-    "serve": "^14.2.1"
+    "express": "^5.2.1",
+    "express-session": "^1.19.0",
+    "serve": "^14.2.1",
+    "sqlite3": "^6.0.1"
   }
 }
